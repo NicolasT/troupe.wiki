@@ -1,3 +1,4 @@
+## General
 - There's no intent to work cross-node. This library allows to build *actor*-style applications within a single OS process.
 - A *process* (a.k.a. *actor*) is a schedulable unit of work (think *thread*) runs in a `ProcessM` monad which is layered on top of `IO`.
 - `ProcessM` is *not* a monad transformer, it's the base monad for any *process*.
@@ -14,3 +15,6 @@
 - Unlike Erlang, we could consider having processes with bounded mailboxes, either blocking (i.e., block a sender when the mailbox is full), or lossy non-blocking, either dropping the last message (or throw an exception in the sender), or drop old messages.
 - The system exposes metrics using the `OpenMetrics` (Prometheus) format. Metrics can include number of actors, mailbox sizes, message delivery latencies,...
 - Actors can have a name, which shows up in metrics.
+
+## gen_server
+- A bit like how it's done in `Drama`, a `gen_server` implementation could enforce the use of some GADT as the message type which can either be used for `cast`s (type parameter is `()`), or `call` (type parameter can be anything, and specifies the return type of the `call`).
