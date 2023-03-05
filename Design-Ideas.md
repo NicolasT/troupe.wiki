@@ -18,3 +18,4 @@
 
 ## gen_server
 - A bit like how it's done in `Drama`, a `gen_server` implementation could enforce the use of some GADT as the message type which can either be used for `cast`s (type parameter is `()`), or `call` (type parameter can be anything, and specifies the return type of the `call`).
+- Have an easy way to expose a `gen_server` over the network, using CBOR serialization (the `serialise` package) for the messages, as well as a client. Given a message type `m resp`, this can be `cast`ed (iff `resp` is `()`) and `call`ed over a TCP socket to the server using a JSON-RPC-like protocol.
