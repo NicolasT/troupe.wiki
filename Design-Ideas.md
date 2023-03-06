@@ -4,6 +4,8 @@
 - `ProcessM` is *not* a monad transformer, it's the base monad for any *process*.
 - `ProcessM` provides instances of the basic classes (`Functor`, `Applicative`, `Monad`, `MonadFail`, `MonadIO`,...), as well as various classes for which `IO` implementations exist, e.g., `MonadThrow`/`MonadCatch`/`MonadMask`, `MonadRandom`/`MonadSplit StdGen` and others. To investigate: `MonadUnliftIO` (if this makes sense), `MonadLogger`, `MonadManaged` (from `managed`), `MonadTime` (from `monad-time`), `MonadLog` (from `logging-effect`),...
 - The primitive actions needed to implement higher-level functionality are provided by a `MonadProcess` class which `ProcessM` implements. Every primitive action gets a `default` implementation which lifts it through `MonadTrans` (alternatively, `Generically1` could be used, though currently I don't know how). Given that, all `transformers` (think `ReaderT`, `StateT`,...) get `MonadProcess` instances. Given that, one can easily layer transformers over `ProcessM`.
+
+  Part of the rationale here is that this allows to implement e.g., the Erlang per-process dictionary functionality by simply layering `StateT` over `ProcessM` in some application.
 - Semantics and operations on processes are those of Erlang. Hence, processes can exchange messages, and send/receive signals (think exceptions).
 - Alike Erlang, processes can be linked and monitored.
 - Any cross-process interactions are handled in `STM`, except for asynchronous exception delivery where applicable. This `STM` interface is somewhat exposed, such that a `ProcessM` can, e.g., `receiveSTM` some message and update some (shared, `STM`) data within a single transaction.
