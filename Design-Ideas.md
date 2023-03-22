@@ -1,3 +1,5 @@
+Note: this page was used to write down some initial ideas. Given further experimentation/coding, some of it may no longer be correct/relevant.
+
 ## General
 - There's no intent to work cross-node. This library allows to build *actor*-style applications within a single OS process.
 - A *process* (a.k.a. *actor*) is a schedulable unit of work (think *thread*) runs in a `ProcessM` monad which is layered on top of `IO`.
